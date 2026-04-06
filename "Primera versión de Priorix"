@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>LLSMSDA Priorix</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f4f4;
+      text-align: center;
+    }
+
+    input, select, button {
+      padding: 10px;
+      margin: 5px;
+    }
+
+    .columns {
+      display: flex;
+      justify-content: space-around;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      background: white;
+      margin: 5px;
+      padding: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<h1>📌 LLSMSDA Priorix</h1>
+
+<input id="taskInput" placeholder="Nueva tarea...">
+<select id="priority">
+  <option value="alta">Alta</option>
+  <option value="media">Media</option>
+  <option value="baja">Baja</option>
+</select>
+<button onclick="addTask()">Agregar</button>
+
+<div class="columns">
+  <div>
+    <h2>🔥 Alta</h2>
+    <ul id="alta"></ul>
+  </div>
+  <div>
+    <h2>⚡ Media</h2>
+    <ul id="media"></ul>
+  </div>
+  <div>
+    <h2>🌱 Baja</h2>
+    <ul id="baja"></ul>
+  </div>
+</div>
+
+<script>
+function addTask() {
+  const input = document.getElementById("taskInput");
+  const priority = document.getElementById("priority").value;
+
+  if (input.value === "") return;
+
+  const li = document.createElement("li");
+  li.textContent = input.value;
+  li.onclick = () => li.remove();
+
+  document.getElementById(priority).appendChild(li);
+
+  input.value = "";
+}
+</script>
+
+</body>
+</html>
